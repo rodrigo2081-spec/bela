@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bela Estética — Villa María, Córdoba</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#5E604B;--terra:#B0714E;--arena:#D7B391;--crema:#FEE8D0;--blanco:#FDFAF7;--oscuro:#28271F;--texto:#3D3A30;--gris:#7A7567;--gris2:#B5B0A5;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--blanco);color:var(--texto);font-weight:300;overflow-x:hidden;}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;}
+a{text-decoration:none;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 52px;background:rgba(253,250,247,0.97);border-bottom:1px solid rgba(94,96,75,0.12);backdrop-filter:blur(10px);}
+.nav-logo{display:flex;flex-direction:column;line-height:1;gap:3px;}
+.nav-logo-main{font-family:‘Cormorant Garamond’,serif;font-size:30px;font-weight:400;letter-spacing:5px;color:var(–verde);}
+.nav-logo-sub{font-size:8px;letter-spacing:6px;text-transform:uppercase;color:var(–arena);font-weight:400;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(–gris);font-weight:400;transition:color .2s;}
+.nav-links a:hover{color:var(–verde);}
+.nav-cta{font-size:10px;letter-spacing:2px;text-transform:uppercase;background:var(–verde);color:var(–crema);padding:12px 26px;border:none;cursor:pointer;font-family:‘Jost’,sans-serif;font-weight:400;transition:background .25s;display:inline-block;}
+.nav-cta:hover{background:var(–oscuro);}
+
+/* HERO */
+.hero{min-height:100vh;padding-top:68px;display:grid;grid-template-columns:55% 45%;}
+.hero-left{background:var(–verde);display:flex;flex-direction:column;justify-content:center;padding:90px 70px 90px 80px;position:relative;overflow:hidden;}
+.hero-left::after{content:’’;position:absolute;bottom:-120px;left:-120px;width:400px;height:400px;border-radius:50%;border:1px solid rgba(215,179,145,.18);}
+.hero-deco{position:absolute;top:48px;right:52px;opacity:.3;}
+.hero-eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(–arena);margin-bottom:28px;font-weight:400;}
+.hero-h1{font-family:‘Cormorant Garamond’,serif;font-size:clamp(80px,9vw,120px);font-weight:300;color:var(–crema);line-height:.88;letter-spacing:-2px;margin-bottom:12px;}
+.hero-sub{font-size:10px;letter-spacing:8px;text-transform:uppercase;color:var(–arena);margin-bottom:52px;font-weight:400;}
+.hero-desc{font-family:‘Cormorant Garamond’,serif;font-size:19px;font-style:italic;font-weight:300;color:rgba(254,232,208,.8);line-height:1.75;max-width:340px;margin-bottom:52px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-crema{background:var(–crema);color:var(–verde);padding:14px 34px;font-size:10px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;font-family:‘Jost’,sans-serif;font-weight:400;transition:all .25s;display:inline-block;}
+.btn-crema:hover{background:var(–arena);}
+.btn-ghost{background:transparent;color:var(–crema);border:1px solid rgba(254,232,208,.4);padding:14px 34px;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:‘Jost’,sans-serif;font-weight:400;transition:all .25s;display:inline-block;}
+.btn-ghost:hover{border-color:var(–crema);}
+.hero-right{background:var(–crema);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 60px;position:relative;overflow:hidden;}
+.hero-oval{width:230px;height:292px;border:1.5px solid var(–terra);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;}
+.hero-oval::before{content:’’;position:absolute;width:218px;height:280px;border:0.5px solid rgba(176,113,78,.35);border-radius:50%;transform:rotate(6deg);}
+.hero-b{font-family:‘Cormorant Garamond’,serif;font-size:130px;font-weight:300;color:var(–verde);line-height:1;}
+.hero-tagline{margin-top:36px;text-align:center;}
+.hero-tagline em{font-family:‘Cormorant Garamond’,serif;font-size:19px;font-style:italic;font-weight:300;color:var(–terra);display:block;margin-bottom:6px;}
+.hero-tagline span{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(–gris);font-weight:400;}
+
+/* STRIP */
+.strip{background:var(–terra);color:var(–crema);text-align:center;padding:14px 20px;font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:400;}
+
+/* SECTION BASE */
+.section-pad{padding:96px 80px;}
+.section-tag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(–terra);display:block;margin-bottom:14px;font-weight:400;}
+.section-title{font-family:‘Cormorant Garamond’,serif;font-size:clamp(34px,4vw,54px);font-weight:300;color:var(–oscuro);line-height:1.08;margin-bottom:20px;}
+.section-line{width:48px;height:1px;background:var(–arena);margin-bottom:52px;}
+.section-line.mx{margin:0 auto 52px;}
+
+/* NOSOTRAS */
+.nosotras{background:var(–blanco);display:grid;grid-template-columns:1fr 1fr;align-items:stretch;}
+.nosotras-text{padding:96px 72px 96px 80px;display:flex;flex-direction:column;justify-content:center;}
+.nosotras-text p{font-size:16px;line-height:1.88;color:var(–gris);margin-bottom:18px;font-weight:300;}
+.nosotras-text p em{font-family:‘Cormorant Garamond’,serif;font-style:italic;color:var(–terra);font-size:18px;}
+.valores{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px;}
+.valor{padding:18px 20px;border:1px solid rgba(94,96,75,.13);transition:border-color .25s;}
+.valor:hover{border-color:var(–verde);}
+.valor-n{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(–terra);display:block;margin-bottom:5px;font-weight:400;}
+.valor-v{font-family:‘Cormorant Garamond’,serif;font-size:19px;font-weight:300;color:var(–oscuro);}
+.nosotras-visual{background:var(–verde);display:flex;align-items:center;justify-content:center;padding:80px 60px;min-height:520px;position:relative;overflow:hidden;}
+.nosotras-visual .big-b{font-family:‘Cormorant Garamond’,serif;font-size:240px;font-weight:300;line-height:1;color:rgba(254,232,208,.07);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);user-select:none;pointer-events:none;}
+.mision-box{background:rgba(254,232,208,.07);border:1px solid rgba(215,179,145,.2);padding:40px;max-width:340px;position:relative;z-index:1;}
+.mision-box h3{font-family:‘Cormorant Garamond’,serif;font-size:28px;font-weight:300;font-style:italic;color:var(–arena);margin-bottom:16px;}
+.mision-box p{font-size:14px;line-height:1.82;color:rgba(254,232,208,.78);font-weight:300;}
+
+/* SERVICIOS */
+.servicios-section{background:var(–crema);}
+.servicios-intro{max-width:640px;margin:0 auto;text-align:center;}
+.servicios-intro p{font-size:16px;line-height:1.8;color:var(–gris);font-weight:300;}
+.categorias{max-width:1060px;margin:64px auto 0;display:flex;flex-direction:column;gap:4px;}
+
+/* ACORDEÓN */
+.categoria{background:var(–blanco);border:1px solid rgba(215,179,145,.3);}
+.cat-header{display:flex;align-items:center;justify-content:space-between;padding:24px 32px;cursor:pointer;transition:background .2s;user-select:none;}
+.cat-header:hover{background:rgba(94,96,75,.03);}
+.cat-header.open{background:var(–verde);}
+.cat-left{display:flex;align-items:center;gap:20px;}
+.cat-num{font-family:‘Cormorant Garamond’,serif;font-size:36px;font-weight:300;color:var(–arena);line-height:1;transition:color .2s;flex-shrink:0;}
+.cat-header.open .cat-num{color:rgba(215,179,145,.4);}
+.cat-name{font-family:‘Cormorant Garamond’,serif;font-size:24px;font-weight:400;color:var(–oscuro);letter-spacing:.5px;transition:color .2s;}
+.cat-header.open .cat-name{color:var(–crema);}
+.cat-hint{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(–gris2);font-weight:400;margin-top:3px;transition:color .2s;}
+.cat-header.open .cat-hint{color:rgba(215,179,145,.55);}
+.cat-arrow{width:32px;height:32px;border-radius:50%;border:1px solid rgba(94,96,75,.2);display:flex;align-items:center;justify-content:center;transition:all .3s;flex-shrink:0;}
+.cat-header.open .cat-arrow{border-color:rgba(215,179,145,.3);}
+.cat-arrow-icon{transition:transform .35s;}
+.cat-header.open .cat-arrow-icon{transform:rotate(180deg);}
+
+.cat-body{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.4,0,.2,1);}
+.cat-body.open{max-height:1400px;}
+.sub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:rgba(215,179,145,.2);border-top:1px solid rgba(215,179,145,.2);}
+.subservicio{background:var(–blanco);display:flex;flex-direction:column;}
+.sub-img{height:196px;overflow:hidden;flex-shrink:0;}
+.sub-placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
+.sub-ph-letter{font-family:‘Cormorant Garamond’,serif;font-size:64px;font-weight:300;color:rgba(94,96,75,.22);line-height:1;}
+.sub-ph-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(–arena);font-weight:400;}
+.sub-body{padding:26px 26px 30px;flex:1;display:flex;flex-direction:column;}
+.sub-name{font-family:‘Cormorant Garamond’,serif;font-size:20px;font-weight:400;color:var(–oscuro);margin-bottom:10px;}
+.sub-desc{font-size:13.5px;line-height:1.8;color:var(–gris);font-weight:300;margin-bottom:16px;flex:1;}
+.sub-price{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(–terra);font-weight:400;margin-bottom:18px;}
+.sub-price strong{font-size:22px;font-family:‘Cormorant Garamond’,serif;font-weight:400;letter-spacing:0;}
+.btn-book{background:var(–verde);color:var(–crema);padding:12px 20px;font-size:9px;letter-spacing:2px;text-transform:uppercase;font-family:‘Jost’,sans-serif;font-weight:400;border:none;cursor:pointer;transition:background .25s;text-align:center;display:block;}
+.btn-book:hover{background:var(–oscuro);}
+
+/* QUOTE */
+.quote-section{background:var(–verde);text-align:center;padding:100px 80px;position:relative;overflow:hidden;}
+.quote-section::before{content:’’;position:absolute;width:500px;height:500px;border-radius:50%;border:1px solid rgba(215,179,145,.12);top:-200px;right:-100px;}
+.quote-section::after{content:’’;position:absolute;width:300px;height:300px;border-radius:50%;border:1px solid rgba(215,179,145,.09);bottom:-100px;left:-50px;}
+.quote-mark{font-family:‘Cormorant Garamond’,serif;font-size:160px;font-weight:300;color:rgba(215,179,145,.1);line-height:1;position:absolute;top:16px;left:60px;z-index:0;user-select:none;}
+.quote-text{font-family:‘Cormorant Garamond’,serif;font-size:clamp(26px,3.5vw,46px);font-weight:300;font-style:italic;color:var(–crema);max-width:800px;margin:0 auto 24px;line-height:1.45;position:relative;z-index:1;}
+.quote-cite{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(–arena);font-style:normal;font-weight:400;position:relative;z-index:1;}
+
+/* TURNOS */
+.turnos-section{background:var(–blanco);display:grid;grid-template-columns:1fr 1fr;min-height:480px;}
+.turnos-left{background:var(–arena);padding:88px 72px;display:flex;flex-direction:column;justify-content:center;}
+.turnos-left .section-title{color:var(–oscuro);}
+.turnos-left p{font-size:15px;line-height:1.85;color:var(–texto);font-weight:300;margin-bottom:18px;}
+.sena-note{font-size:12px;color:var(–verde);font-weight:500;letter-spacing:.3px;margin-bottom:32px !important;background:rgba(94,96,75,.1);padding:10px 14px;border-left:2px solid var(–verde);}
+.turnos-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-verde{background:var(–verde);color:var(–crema);padding:14px 32px;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-family:‘Jost’,sans-serif;font-weight:400;border:none;cursor:pointer;transition:background .25s;display:inline-block;}
+.btn-verde:hover{background:var(–oscuro);}
+.btn-outline-v{background:transparent;color:var(–verde);border:1px solid var(–verde);padding:14px 32px;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-family:‘Jost’,sans-serif;font-weight:400;cursor:pointer;transition:all .25s;display:inline-block;}
+.btn-outline-v:hover{background:var(–verde);color:var(–crema);}
+.turnos-right{background:var(–blanco);padding:88px 72px;display:flex;flex-direction:column;justify-content:center;}
+.turnos-right h3{font-family:‘Cormorant Garamond’,serif;font-size:30px;font-weight:300;color:var(–verde);margin-bottom:32px;}
+.hor-row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid rgba(94,96,75,.1);}
+.hor-row:last-of-type{border-bottom:none;}
+.hor-dia{font-size:14px;color:var(–gris);font-weight:400;}
+.hor-hs{font-size:14px;color:var(–terra);font-weight:400;}
+.turno-nota{margin-top:28px;padding:18px 22px;background:var(–crema);border-left:3px solid var(–terra);font-size:13px;color:var(–texto);line-height:1.7;font-weight:300;}
+.turno-nota strong{font-weight:500;color:var(–terra);}
+
+/* CONTACTO */
+.contacto-section{background:var(–oscuro);padding:96px 80px;}
+.contacto-section .section-tag{color:var(–arena);}
+.contacto-section .section-title{color:var(–crema);}
+.contacto-section .section-line{background:var(–terra);}
+.contacto-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;max-width:1000px;}
+.info-lbl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(–terra);display:block;margin:24px 0 8px;font-weight:400;}
+.info-lbl:first-child{margin-top:0;}
+.info-val{font-size:15px;line-height:1.9;color:rgba(254,232,208,.7);font-weight:300;}
+.info-val a{color:var(–arena);}
+.info-val a:hover{color:var(–crema);}
+.wa-cta{display:inline-flex;align-items:center;gap:12px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.22);padding:14px 22px;margin-top:24px;transition:all .25s;}
+.wa-cta:hover{background:rgba(37,211,102,.2);}
+.wa-cta-text{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#25D366;font-weight:400;}
+.form-group{margin-bottom:18px;}
+.form-lbl{display:block;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(–arena);margin-bottom:8px;font-weight:400;}
+.form-ctrl{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(215,179,145,.18);padding:13px 16px;font-family:‘Jost’,sans-serif;font-size:15px;color:var(–crema);font-weight:300;outline:none;transition:border .2s;resize:none;}
+.form-ctrl:focus{border-color:rgba(215,179,145,.5);}
+.form-ctrl::placeholder{color:rgba(215,179,145,.28);}
+.form-ctrl option{background:#28271F;}
+textarea.form-ctrl{min-height:96px;}
+
+/* FOOTER */
+footer{background:#1B1A14;padding:44px 80px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;}
+.footer-brand-main{font-family:‘Cormorant Garamond’,serif;font-size:32px;font-weight:300;letter-spacing:5px;color:var(–crema);}
+.footer-brand-sub{font-size:8px;letter-spacing:5px;text-transform:uppercase;color:var(–arena);font-weight:300;display:block;margin-top:3px;}
+.footer-copy{font-size:11px;letter-spacing:.5px;color:rgba(215,179,145,.38);font-weight:300;text-align:center;}
+.footer-ig{font-size:11px;letter-spacing:1.5px;color:var(–arena);border-bottom:1px solid rgba(215,179,145,.22);padding-bottom:2px;transition:color .2s;}
+.footer-ig:hover{color:var(–crema);}
+
+/* WA FLOTANTE */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:500;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.35);cursor:pointer;transition:transform .2s,box-shadow .2s;}
+.wa-float:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(37,211,102,.45);}
+.wa-float svg{width:28px;height:28px;}
+.wa-tip{position:absolute;right:68px;bottom:50%;transform:translateY(50%);background:var(–oscuro);color:var(–crema);font-size:12px;letter-spacing:.5px;font-weight:300;font-family:‘Jost’,sans-serif;white-space:nowrap;padding:8px 14px;opacity:0;pointer-events:none;transition:opacity .2s;}
+.wa-float:hover .wa-tip{opacity:1;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+.hero-left>*{animation:fadeUp .65s ease both;}
+.hero-left .hero-eyebrow{animation-delay:.08s;}
+.hero-left .hero-h1{animation-delay:.18s;}
+.hero-left .hero-sub{animation-delay:.26s;}
+.hero-left .hero-desc{animation-delay:.34s;}
+.hero-left .hero-btns{animation-delay:.44s;}
+.hero-right{animation:fadeUp .65s .28s ease both;}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+nav{padding:0 24px;}
+.nav-links{display:none;}
+section.section-pad,.servicios-section.section-pad,.contacto-section{padding:64px 28px;}
+.hero{grid-template-columns:1fr;}
+.hero-right{min-height:320px;padding:56px 32px;}
+.hero-left{padding:60px 28px;}
+.nosotras{grid-template-columns:1fr;}
+.nosotras-text{padding:64px 28px;}
+.nosotras-visual{min-height:280px;padding:56px 28px;}
+.turnos-section{grid-template-columns:1fr;}
+.turnos-left,.turnos-right{padding:60px 28px;}
+.contacto-grid{grid-template-columns:1fr;gap:48px;}
+footer{padding:36px 28px;flex-direction:column;text-align:center;}
+.quote-section{padding:72px 28px;}
+.valores{grid-template-columns:1fr;}
+.cat-header{padding:20px 22px;}
+.sub-body{padding:20px 20px 24px;}
+}
+</style>
+
+</head>
+<body>
+
+<!-- WA FLOTANTE -->
+
+<a class="wa-float" href="https://wa.me/543534407017?text=Hola%2C%20quiero%20consultar%20por%20un%20servicio" target="_blank" rel="noopener" title="WhatsApp">
+  <span class="wa-tip">¡Consultanos!</span>
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.103 1.518 5.829L.057 23.428a.5.5 0 00.611.637l5.757-1.511A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.933 9.933 0 01-5.072-1.388l-.363-.214-3.766.988.988-3.668-.235-.38A9.936 9.936 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+
+<!-- NAV -->
+
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-main">Bela</span>
+    <span class="nav-logo-sub">Estética</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#nosotras">Nosotras</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#turnos">Turnos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20reservar%20un%20turno" target="_blank" class="nav-cta">Reservar turno</a>
+</nav>
+
+<!-- HERO -->
+
+<div class="hero">
+  <div class="hero-left">
+    <svg class="hero-deco" width="52" height="52" viewBox="0 0 52 52" fill="none"><line x1="26" y1="0" x2="26" y2="52" stroke="#FEE8D0" stroke-width="1"/><line x1="0" y1="26" x2="52" y2="26" stroke="#FEE8D0" stroke-width="1"/><line x1="7.6" y1="7.6" x2="44.4" y2="44.4" stroke="#FEE8D0" stroke-width="1"/><line x1="44.4" y1="7.6" x2="7.6" y2="44.4" stroke="#FEE8D0" stroke-width="1"/><circle cx="26" cy="26" r="3" fill="#FEE8D0" opacity=".5"/></svg>
+    <p class="hero-eyebrow">Villa María · Córdoba · Argentina</p>
+    <h1 class="hero-h1 serif">Bela</h1>
+    <p class="hero-sub">Estética</p>
+    <p class="hero-desc">Experiencias de belleza y bienestar que resaltan tu naturaleza. Un espacio sofisticado, cálido y pensado para vos.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20reservar%20un%20turno" target="_blank" class="btn-crema">Reservar turno</a>
+      <a href="#servicios" class="btn-ghost">Ver servicios</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <svg style="position:absolute;top:36px;right:36px;opacity:.28;" width="42" height="42" viewBox="0 0 42 42" fill="none"><line x1="21" y1="0" x2="21" y2="42" stroke="#5E604B" stroke-width="1"/><line x1="0" y1="21" x2="42" y2="21" stroke="#5E604B" stroke-width="1"/><line x1="6" y1="6" x2="36" y2="36" stroke="#5E604B" stroke-width="1"/><line x1="36" y1="6" x2="6" y2="36" stroke="#5E604B" stroke-width="1"/><circle cx="21" cy="21" r="2.5" fill="#5E604B" opacity=".6"/></svg>
+    <div class="hero-oval">
+      <span class="hero-b">B</span>
+    </div>
+    <div class="hero-tagline">
+      <em>Tu belleza, nuestra pasión</em>
+      <span>Villa María · Córdoba</span>
+    </div>
+  </div>
+</div>
+
+<!-- STRIP -->
+
+<div class="strip">Masajes · Tratamientos Corporales · Faciales · Uñas · Cejas &amp; Pestañas · Depilación Definitiva · Cabina Solar</div>
+
+<!-- NOSOTRAS -->
+
+<section id="nosotras" class="nosotras">
+  <div class="nosotras-text">
+    <span class="section-tag">Quiénes somos</span>
+    <h2 class="section-title serif">Belleza que te<br>empodera</h2>
+    <div class="section-line"></div>
+    <p>En <em>Bela</em> combinamos técnicas avanzadas con un enfoque profundamente personalizado. Cada tratamiento es una experiencia pensada para resaltar tu belleza natural.</p>
+    <p>Nos dedicamos a brindarte un servicio exclusivo donde cada detalle importa, en un ambiente acogedor y sofisticado, solo con turno previo.</p>
+    <div class="valores">
+      <div class="valor"><span class="valor-n">01</span><span class="valor-v serif">Innovadora</span></div>
+      <div class="valor"><span class="valor-n">02</span><span class="valor-v serif">Confiable</span></div>
+      <div class="valor"><span class="valor-n">03</span><span class="valor-v serif">Elegante</span></div>
+      <div class="valor"><span class="valor-n">04</span><span class="valor-v serif">Cálida</span></div>
+    </div>
+  </div>
+  <div class="nosotras-visual">
+    <span class="big-b">B</span>
+    <div class="mision-box">
+      <h3>Nuestra misión</h3>
+      <p>Ofrecer experiencias de belleza y bienestar que empoderen a cada clienta, combinando técnicas avanzadas con un enfoque personalizado en un entorno acogedor y sofisticado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+
+<section id="servicios" class="servicios-section section-pad">
+  <div class="servicios-intro">
+    <span class="section-tag">Lo que ofrecemos</span>
+    <h2 class="section-title serif">Nuestros servicios</h2>
+    <div class="section-line mx"></div>
+    <p>Hacé clic en la categoría que te interesa para ver los tratamientos, beneficios y precios.</p>
+  </div>
+
+  <div class="categorias">
+
+
+<!-- MASAJES -->
+<div class="categoria">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-left">
+      <span class="cat-num">01</span>
+      <div>
+        <div class="cat-name serif">Masajes</div>
+        <div class="cat-hint">Relajante · Descontracturante · Drenaje · Maderoterapia</div>
+      </div>
+    </div>
+    <div class="cat-arrow">
+      <svg class="cat-arrow-icon" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#5E604B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <div class="cat-body">
+    <div class="sub-grid">
+
+      <div class="subservicio">
+        <div class="sub-img"><div class="sub-placeholder" style="background:#EDE4DA;"><span class="sub-ph-letter">M</span><span class="sub-ph-label">Relajante</span></div></div>
+        <div class="sub-body">
+          <h4 class="sub-name serif">Masaje Relajante</h4>
+          <p class="sub-desc">Técnica suave que libera tensiones musculares y activa la circulación. Ideal para desconectarse del estrés y recuperar el bienestar físico y mental.</p>
+          <p class="sub-price">Desde <strong>$12.000</strong></p>
+          <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20reservar%20un%20Masaje%20Relajante" target="_blank" class="btn-book">Reservar turno</a>
+        </div>
+      </div>
+
+      <div class="subservicio">
+        <div class="sub-img"><div class="sub-placeholder" style="background:#E8DDD3;"><span class="sub-ph-letter">M</span><span class="sub-ph-label">Descontracturante</span></div></div>
+        <div class="sub-body">
+          <h4 class="sub-name serif">Masaje Descontracturante</h4>
+          <p class="sub-desc">Presión profunda sobre grupos musculares contracturados. Recomendado para dolores crónicos de espalda, cuello y hombros por tensión o actividad física.</p>
+          <p class="sub-price">Desde <strong>$14.000</strong></p>
+          <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20reservar%20un%20Masaje%20Descontracturante" target="_blank" class="btn-book">Reservar turno</a>
+        </div>
+      </div>
+
+      <div class="subservicio">
+        <div class="sub-img"><div class="sub-placeholder" style="background:#E2D9CF;"><span class="sub-ph-letter">D</span><span class="sub-ph-label">Drenaje Linfático</span></div></div>
+        <div class="sub-body">
+          <h4 class="sub-name serif">Drenaje Linfático</h4>
+          <p class="sub-desc">Movimientos suaves y rítmicos que estimulan el sistema linfático, reducen la retención de líquidos y mejoran la circulación. Ideal postoperatorio o piernas pesadas.</p>
+          <p class="sub-price">Desde <strong>$15.000</strong></p>
+          <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20reservar%20Drenaje%20Linf%C3%A1tico" target="_blank" class="btn-book">Reservar turno</a>
+        </div>
+      </div>
+
+      <div class="subservicio">
+        <div class="sub-img"><div class="sub-placeholder" style="background:#DFD3C4;"><span class="sub-ph-letter">Ma</span><span class="sub-ph-label">Maderoterapia</span></div></div>
+        <div class="sub-body">
+          <h4 class="sub-name serif">Maderoterapia</h4>
+          <p class="sub-desc">Técnica corporal con implementos de madera que moldea, tonifica y reduce celulitis y adiposidad localizada. Resultados visibles desde las primeras sesiones.</p>
+          <p class="sub-price">Desde <strong>$16.000</strong></p>
+          <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20reservar%20Maderoterapia" target="_blank" class="btn-book">Reservar turno</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FACIALES -->
+<div class="categoria">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-left">
+      <span class="cat-num">02</span>
+      <div>
+        <div class="cat-name serif">Faciales</div>
+        <div class="cat-hint">Cosmetología · Masajes faciales · Tratamientos</div>
+      </div>
+    </div>
+    <div class="cat-arrow">
+      <svg class="cat-arrow-icon" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#5E604B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <div class="cat-body">
+    <div class="sub-grid">
+
+      <div class="subservicio">
+        <div class="sub-img"><div class="sub-placeholder" style="background:#EDE0D4;"><span class="sub-ph-letter">L</span><span class="sub-ph-label">Limpieza Facial</span></div></div>
+        <div class="sub-body">
+          <h4 class="sub-name serif">Limpieza Facial Profunda</h4>
+          <p class="sub-desc">Protocolo completo: limpieza, exfoliación, extracción y nutrición. Elimina impurezas y puntos negros, dejando la piel luminosa y oxigenada.</p>
+          <p class="sub-price">Desde <strong>$13.000</strong></p>
+          <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20reservar%20Limpieza%20Facial" target="_blank" class="btn-book">Reservar turno</a>
+        </div>
+      </div>
+
+      <div class="subservicio">
+        <div class="sub-img"><div class="sub-placeholder" style="background:#E8DAD0;"><span class="sub-ph-letter">H</span><span class="sub-ph-label">Hidratación</span></div></div>
+        <div class="sub-body">
+          <h4 class="sub-name serif">Tratamiento Hidratante</h4>
+          <p class="sub-desc">Protocolo intensivo que restituye la barrera hídrica de la piel seca o deshidratada. Con activos de alta concentración para una piel suave, tersa y nutrida.</p>
+          <p class="sub-price">Desde <strong>$14.500</strong></p>
+          <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20reservar%20Tratamiento%20Hidratante" target="_blank" class="btn-book">Reservar turno</a>
+        </div>
+      </div>
+
+      <div class="subservicio">
+        <div class="sub-img"><div class="sub-placeholder" style="background:#E3D5C8;"><span class="sub-ph-letter">M</span><span class="sub-ph-label">Masaje Facial</span></div></div>
+        <div class="sub-body">
+          <h4 class="sub-name serif">Masaje Facial Lifting</h4>
+          <p class="sub-desc">Técnica manual que trabaja la musculatura facial, mejora el tono y la elasticidad. Efecto tensor y rejuvenecedor sin procedimientos invasivos.</p>
+          <p class="sub-price">Desde <strong>$12.500</strong></p>
+          <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20reservar%20Masaje%20Facial" target="_blank" class="btn-book">Reservar turno</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- UÑAS -->
+<div class="categoria">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-left">
+      <span class="cat-num">03</span>
+      <div>
+        <div class="cat-name serif">Uñas</div>
+        <div class="cat-hint">Manicura · Pedicura · Semipermanente</div>
+      </div>
+    </div>
+    <div class="cat-arrow">
+      <svg class="cat-arrow-icon" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#5E604B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <div class="cat-body">
+    <div class="sub-grid">
+
+      <div class="subservicio">
+        <div class="sub-img"><div class="sub-placeholder" style="background:#EDE4DA;"><span class="sub-ph-letter">M</span><span class="sub-ph-label">Manicura</span></div></div>
+        <div class="sub-body">
+          <h4 class="sub-name serif">Manicura</h4>
+          <p class="sub-desc">Cuidado integral de manos: limado, cutículas, hidratación y esmaltado. Acabados perfectos con esmalte común o semipermanente de larga duración.</p>
+          <p class="sub-price">Desde <strong>$8.000</strong></p>
+          <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20reservar%20Manicura" target="_blank" class="btn-book">Reservar turno</a>
+        </div>
+      </div>
+
+      <div class="subservicio">
+        <div class="sub-img"><div class="sub-placeholder" style="background:#E8DDD3;"><span class="sub-ph-letter">P</span><span class="sub-ph-label">Pedicura</span></div></div>
+        <div class="sub-body">
+          <h4 class="sub-name serif">Pedicura</h4>
+          <p class="sub-desc">Tratamiento completo de pies: exfoliación, eliminación de durezas, hidratación profunda y esmaltado. Pies suaves y cuidados todo el año.</p>
+          <p class="sub-price">Desde <strong>$10.000</strong></p>
+          <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20reservar%20Pedicura" target="_blank" class="btn-book">Reservar turno</a>
+        </div>
+      </div>
+
+      <div class="subservicio">
+        <div class="sub-img"><div class="sub-placeholder" style="background:#E2D9CF;"><span class="sub-ph-letter">S</span><span class="sub-ph-label">Semipermanente</span></div></div>
+        <div class="sub-body">
+          <h4 class="sub-name serif">Esmaltado Semipermanente</h4>
+          <p class="sub-desc">Esmalte de larga duración (3-4 semanas) sin astillado, curado en lámpara UV/LED. Colores intensos y acabado brillante de salón.</p>
+          <p class="sub-price">Desde <strong>$9.500</strong></p>
+          <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20reservar%20Esmaltado%20Semipermanente" target="_blank" class="btn-book">Reservar turno</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CEJAS & PESTAÑAS -->
+<div class="categoria">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-left">
+      <span class="cat-num">04</span>
+      <div>
+        <div class="cat-name serif">Cejas &amp; Pestañas</div>
+        <div class="cat-hint">Diseño · Laminado · Lifting · Tinte</div>
+      </div>
+    </div>
+    <div class="cat-arrow">
+      <svg class="cat-arrow-icon" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#5E604B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <div class="cat-body">
+    <div class="sub-grid">
+
+      <div class="subservicio">
+        <div class="sub-img"><div class="sub-placeholder" style="background:#EDE0D4;"><span class="sub-ph-letter">C</span><span class="sub-ph-label">Cejas</span></div></div>
+        <div class="sub-body">
+          <h4 class="sub-name serif">Diseño de Cejas</h4>
+          <p class="sub-desc">Diseño personalizado según la morfología del rostro. Define y enmarca la mirada con una forma natural que realza tus facciones únicas.</p>
+          <p class="sub-price">Desde <strong>$6.500</strong></p>
+          <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20reservar%20Dise%C3%B1o%20de%20Cejas" target="_blank" class="btn-book">Reservar turno</a>
+        </div>
+      </div>
+
+      <div class="subservicio">
+        <div class="sub-img"><div class="sub-placeholder" style="background:#E8DAD0;"><span class="sub-ph-letter">La</span><span class="sub-ph-label">Laminado</span></div></div>
+        <div class="sub-body">
+          <h4 class="sub-name serif">Laminado de Cejas</h4>
+          <p class="sub-desc">Alinea y fija los vellos en dirección uniforme, logrando cejas voluminosas y ordenadas con efecto "peinado" que dura hasta 8 semanas.</p>
+          <p class="sub-price">Desde <strong>$11.000</strong></p>
+          <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20reservar%20Laminado%20de%20Cejas" target="_blank" class="btn-book">Reservar turno</a>
+        </div>
+      </div>
+
+      <div class="subservicio">
+        <div class="sub-img"><div class="sub-placeholder" style="background:#E3D5C8;"><span class="sub-ph-letter">Li</span><span class="sub-ph-label">Pestañas</span></div></div>
+        <div class="sub-body">
+          <h4 class="sub-name serif">Lifting de Pestañas</h4>
+          <p class="sub-desc">Riza y alarga las pestañas naturales desde la base. Efecto duradero hasta 8 semanas. Mirada abierta y expresiva sin necesidad de máscara.</p>
+          <p class="sub-price">Desde <strong>$13.000</strong></p>
+          <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20reservar%20Lifting%20de%20Pesta%C3%B1as" target="_blank" class="btn-book">Reservar turno</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- DEPILACIÓN & CABINA -->
+<div class="categoria">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-left">
+      <span class="cat-num">05</span>
+      <div>
+        <div class="cat-name serif">Depilación &amp; Cabina Solar</div>
+        <div class="cat-hint">Depilación definitiva · Bronceado</div>
+      </div>
+    </div>
+    <div class="cat-arrow">
+      <svg class="cat-arrow-icon" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="#5E604B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <div class="cat-body">
+    <div class="sub-grid">
+
+      <div class="subservicio">
+        <div class="sub-img"><div class="sub-placeholder" style="background:#EDE4DA;"><span class="sub-ph-letter">D</span><span class="sub-ph-label">Depilación</span></div></div>
+        <div class="sub-body">
+          <h4 class="sub-name serif">Depilación Definitiva</h4>
+          <p class="sub-desc">Eliminación permanente del vello con tecnología de última generación. Segura y eficaz para todo tipo de piel. Paquetes por zonas disponibles.</p>
+          <p class="sub-price">Desde <strong>$9.000</strong> <span style="font-size:11px;color:var(--gris2);">/ zona</span></p>
+          <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20reservar%20Depilaci%C3%B3n%20Definitiva" target="_blank" class="btn-book">Reservar turno</a>
+        </div>
+      </div>
+
+      <div class="subservicio">
+        <div class="sub-img"><div class="sub-placeholder" style="background:#DFD3C4;"><span class="sub-ph-letter" style="font-size:52px;">☀</span><span class="sub-ph-label">Cabina Solar</span></div></div>
+        <div class="sub-body">
+          <h4 class="sub-name serif">Cabina Solar</h4>
+          <p class="sub-desc">Bronceado controlado y uniforme con equipos de alta calidad. Ideal para mantener el tono todo el año. Incluye preparación de piel y consejos post-sesión.</p>
+          <p class="sub-price">Desde <strong>$6.000</strong> <span style="font-size:11px;color:var(--gris2);">/ sesión</span></p>
+          <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20reservar%20Cabina%20Solar" target="_blank" class="btn-book">Reservar turno</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+  </div>
+</section>
+
+<!-- QUOTE -->
+
+<div class="quote-section">
+  <span class="quote-mark">"</span>
+  <p class="quote-text serif">"Cada clienta merece una experiencia única, personalizada y transformadora."</p>
+  <cite class="quote-cite">Bela Estética · Villa María, Córdoba</cite>
+</div>
+
+<!-- TURNOS -->
+
+<div class="turnos-section" id="turnos">
+  <div class="turnos-left">
+    <span class="section-tag">Reservas</span>
+    <h2 class="section-title serif">Pedí tu turno</h2>
+    <p>Atendemos solo con turno previo para garantizarte la mejor experiencia. Contactanos por WhatsApp para coordinar tu sesión.</p>
+    <p class="sena-note">Se requiere seña del 50% del valor del servicio para confirmar el turno.</p>
+    <div class="turnos-btns">
+      <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20reservar%20un%20turno" target="_blank" class="btn-verde">WhatsApp</a>
+      <a href="https://www.instagram.com/bela.estetica.vm" target="_blank" class="btn-outline-v">Instagram</a>
+    </div>
+  </div>
+  <div class="turnos-right">
+    <h3 class="serif">Horarios de atención</h3>
+    <div class="hor-row"><span class="hor-dia">Lunes a Viernes</span><span class="hor-hs">9:00 – 19:00</span></div>
+    <div class="hor-row"><span class="hor-dia">Sábados</span><span class="hor-hs">9:00 – 14:00</span></div>
+    <div class="hor-row"><span class="hor-dia">Domingos</span><span class="hor-hs">Cerrado</span></div>
+    <div class="turno-nota">
+      <strong>Atención: solo con turno previo.</strong><br>
+      Para confirmar tu reserva se requiere una seña del 50% del valor del servicio elegido.
+    </div>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+
+<section id="contacto" class="contacto-section">
+  <span class="section-tag">Contacto</span>
+  <h2 class="section-title serif">Estamos para vos</h2>
+  <div class="section-line"></div>
+  <div class="contacto-grid">
+    <div>
+      <span class="info-lbl">Ubicación</span>
+      <p class="info-val">Villa María, Córdoba<br>Argentina</p>
+      <span class="info-lbl">WhatsApp</span>
+      <p class="info-val"><a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20consultar%20por%20un%20servicio">+54 353 440-7017</a></p>
+      <span class="info-lbl">Instagram</span>
+      <p class="info-val"><a href="https://www.instagram.com/bela.estetica.vm" target="_blank">@bela.estetica.vm</a></p>
+      <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20consultar%20por%20un%20servicio" target="_blank" class="wa-cta">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.103 1.518 5.829L.057 23.428a.5.5 0 00.611.637l5.757-1.511A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.933 9.933 0 01-5.072-1.388l-.363-.214-3.766.988.988-3.668-.235-.38A9.936 9.936 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        <span class="wa-cta-text">Escribinos ahora</span>
+      </a>
+    </div>
+    <div>
+      <div class="form-group">
+        <label class="form-lbl">Tu nombre</label>
+        <input type="text" class="form-ctrl" placeholder="¿Cómo te llamás?">
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">WhatsApp o teléfono</label>
+        <input type="tel" class="form-ctrl" placeholder="Tu número de contacto">
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">Servicio de interés</label>
+        <select class="form-ctrl">
+          <option value="">Elegí un servicio…</option>
+          <optgroup label="Masajes"><option>Masaje Relajante</option><option>Masaje Descontracturante</option><option>Drenaje Linfático</option><option>Maderoterapia</option></optgroup>
+          <optgroup label="Faciales"><option>Limpieza Facial</option><option>Tratamiento Hidratante</option><option>Masaje Facial Lifting</option></optgroup>
+          <optgroup label="Uñas"><option>Manicura</option><option>Pedicura</option><option>Esmaltado Semipermanente</option></optgroup>
+          <optgroup label="Cejas & Pestañas"><option>Diseño de Cejas</option><option>Laminado de Cejas</option><option>Lifting de Pestañas</option></optgroup>
+          <optgroup label="Depilación & Cabina"><option>Depilación Definitiva</option><option>Cabina Solar</option></optgroup>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">Consulta o mensaje</label>
+        <textarea class="form-ctrl" placeholder="¿Alguna pregunta o preferencia?"></textarea>
+      </div>
+      <a href="https://wa.me/543534407017?text=Hola%2C%20quiero%20consultar%20por%20un%20servicio" target="_blank" class="btn-verde" style="display:inline-block;margin-top:8px;">Enviar por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div>
+    <div class="footer-brand-main">Bela</div>
+    <span class="footer-brand-sub">Estética · Villa María · Córdoba</span>
+  </div>
+  <p class="footer-copy">© 2025 Bela Estética — Todos los derechos reservados.</p>
+  <a href="https://www.instagram.com/bela.estetica.vm" target="_blank" class="footer-ig">@bela.estetica.vm</a>
+</footer>
+
+<script>
+function toggleCat(header){
+  var allH=document.querySelectorAll('.cat-header');
+  var allB=document.querySelectorAll('.cat-body');
+  var body=header.nextElementSibling;
+  var wasOpen=header.classList.contains('open');
+  allH.forEach(function(h){h.classList.remove('open');});
+  allB.forEach(function(b){b.classList.remove('open');});
+  if(!wasOpen){header.classList.add('open');body.classList.add('open');}
+}
+</script>
+
+</body>
+</html>
